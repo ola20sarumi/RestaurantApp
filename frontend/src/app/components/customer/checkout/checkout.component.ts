@@ -1,6 +1,5 @@
-import { DOCUMENT } from '@angular/common';
 import { HttpErrorResponse } from '@angular/common/http';
-import { Component, inject, signal } from '@angular/core';
+import { Component, inject, signal, DOCUMENT } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 
 import { CustomerDetails, Order } from '../../../models/restaurant.models';

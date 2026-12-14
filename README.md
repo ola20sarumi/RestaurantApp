@@ -9,7 +9,7 @@ A full-stack restaurant ordering system. Customers browse the menu, build a cart
 [![Storybook & Chromatic](https://github.com/ola20sarumi/RestaurantApp/actions/workflows/chromatic.yml/badge.svg)](https://github.com/ola20sarumi/RestaurantApp/actions/workflows/chromatic.yml)
 [![Chromatic](https://img.shields.io/badge/Chromatic-visual%20tests-FC521F?logo=chromatic&logoColor=white)](https://www.chromatic.com/library?appId=6ae88aa2ee7b92144381fd43)
 ![.NET 10](https://img.shields.io/badge/.NET-10-512BD4?logo=dotnet)
-![Angular 19](https://img.shields.io/badge/Angular-19-DD0031?logo=angular)
+![Angular 20](https://img.shields.io/badge/Angular-20-DD0031?logo=angular)
 ![SQL Server](https://img.shields.io/badge/SQL%20Server-EF%20Core-CC2927?logo=microsoftsqlserver)
 ![Paystack](https://img.shields.io/badge/Payments-Paystack-00C3F7)
 
@@ -99,7 +99,7 @@ Open `dist/demo/restaurant-demo.html` in any browser, or share the file. A banne
 
 | Layer | Technology |
 |---|---|
-| Frontend | Angular 19 (standalone components, signals, `@if`/`@for`), Angular SSR, Bootstrap 5, Bootstrap Icons |
+| Frontend | Angular 20 (standalone components, signals, `@if`/`@for`), Angular SSR, Bootstrap 5, Bootstrap Icons |
 | Backend | ASP.NET Core Web API on .NET 10, controllers, built-in OpenAPI |
 | Data | Entity Framework Core 10 with SQL Server |
 | Auth | JWT bearer tokens (HS256), ASP.NET Core `PasswordHasher` |
@@ -374,7 +374,7 @@ RestaurantApp/
 │   ├── Program.cs               Startup: CORS, JWT, EF Core, OpenAPI
 │   └── backend.http             Sample requests
 ├── backend.Tests/               xUnit tests for the API (WebApplicationFactory, fake Paystack)
-├── frontend/                    Angular 19 app with SSR
+├── frontend/                    Angular 20 app with SSR
 │   ├── .storybook/              Storybook configuration
 │   ├── src/app/
 │   │   ├── components/
