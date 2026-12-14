@@ -1,4 +1,4 @@
-import { provideHttpClient, withInterceptors } from '@angular/common/http';
+import { provideHttpClient, withInterceptors, withXhr } from '@angular/common/http';
 import { EnvironmentProviders, Provider } from '@angular/core';
 import { provideRouter, withDisabledInitialNavigation } from '@angular/router';
 
@@ -18,7 +18,7 @@ const SESSION_KEY = 'restaurant-staff-session';
  */
 export function provideDemoApi(): (Provider | EnvironmentProviders)[] {
   return [
-    provideHttpClient(withInterceptors([authInterceptor, demoBackendInterceptor])),
+    provideHttpClient(withXhr(), withInterceptors([authInterceptor, demoBackendInterceptor])),
     provideRouter([], withDisabledInitialNavigation())
   ];
 }

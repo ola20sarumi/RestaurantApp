@@ -1,5 +1,5 @@
 import { HttpErrorResponse } from '@angular/common/http';
-import { Component, inject, signal, DOCUMENT } from '@angular/core';
+import { Component, inject, signal, DOCUMENT, ChangeDetectionStrategy } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 
 import { CustomerDetails, Order } from '../../../models/restaurant.models';
@@ -14,6 +14,7 @@ import { OrderSummaryComponent } from '../order-summary/order-summary.component'
   selector: 'app-checkout',
   imports: [CheckoutFormComponent, OrderSummaryComponent, RouterLink],
   templateUrl: './checkout.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './checkout.component.css'
 })
 export class CheckoutComponent {

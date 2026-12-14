@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 
 import { CartItem } from '../../../models/restaurant.models';
@@ -16,6 +16,7 @@ const twoPizzas: CartItem = {
 /** Uses the row the way the cart page does, inside a list. */
 @Component({
   imports: [CartLineComponent],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <ul class="list-group">
       <li appCartLine [item]="item" (quantityChange)="quantities.push($event)" (remove)="removed = removed + 1"></li>

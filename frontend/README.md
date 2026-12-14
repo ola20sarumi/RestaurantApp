@@ -1,6 +1,6 @@
 # Frontend
 
-The Angular 21 app for RestaurantApp, with server-side rendering (Angular SSR). It covers the customer pages (menu, cart, checkout, order tracking) and the staff pages (cashier, menu admin, sales reports, login).
+The Angular 22 app for RestaurantApp, with server-side rendering (Angular SSR). It covers the customer pages (menu, cart, checkout, order tracking) and the staff pages (cashier, menu admin, sales reports, login).
 
 See the [main README](../README.md) for the whole project, including the API it talks to (`http://localhost:5044/api`, set in `src/app/api.config.ts`).
 

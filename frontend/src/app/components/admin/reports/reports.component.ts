@@ -1,6 +1,6 @@
 import { CurrencyPipe, DatePipe } from '@angular/common';
 import { HttpErrorResponse } from '@angular/common/http';
-import { Component, OnInit, computed, inject, signal } from '@angular/core';
+import { Component, OnInit, computed, inject, signal, ChangeDetectionStrategy } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 
@@ -21,6 +21,7 @@ const COMPLETED_LABELS: Record<FulfillmentType, string> = {
   selector: 'app-reports',
   imports: [CurrencyPipe, DatePipe, FormsModule, RouterLink],
   templateUrl: './reports.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './reports.component.css'
 })
 export class ReportsComponent implements OnInit {

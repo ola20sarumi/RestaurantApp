@@ -1,4 +1,4 @@
-import { Component, OnInit, computed, inject, signal } from '@angular/core';
+import { Component, OnInit, computed, inject, signal, ChangeDetectionStrategy } from '@angular/core';
 
 import { CartService } from '../../../services/cart.service';
 import { ProductService } from '../../../services/product.service';
@@ -9,6 +9,7 @@ import { ProductCardComponent } from '../product-card/product-card.component';
   selector: 'app-menu',
   imports: [ProductCardComponent],
   templateUrl: './menu.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './menu.component.css',
 })
 export class MenuComponent implements OnInit {

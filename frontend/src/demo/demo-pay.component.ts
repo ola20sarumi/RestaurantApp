@@ -1,5 +1,5 @@
 import { CurrencyPipe } from '@angular/common';
-import { Component, OnInit, inject, input, signal } from '@angular/core';
+import { Component, OnInit, inject, input, signal, ChangeDetectionStrategy } from '@angular/core';
 import { Router } from '@angular/router';
 
 import { OrderTracking } from '../app/models/restaurant.models';
@@ -34,6 +34,7 @@ import { PaymentService } from '../app/services/payment.service';
       </div>
     </div>
   `,
+  changeDetection: ChangeDetectionStrategy.Eager,
   styles: '.demo-pay { max-width: 32rem; }'
 })
 export class DemoPayComponent implements OnInit {
