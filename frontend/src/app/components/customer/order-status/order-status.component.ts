@@ -1,6 +1,6 @@
-import { CurrencyPipe, DOCUMENT } from '@angular/common';
+import { CurrencyPipe } from '@angular/common';
 import { HttpErrorResponse } from '@angular/common/http';
-import { Component, OnInit, computed, inject, input, signal } from '@angular/core';
+import { Component, OnInit, computed, inject, input, signal, DOCUMENT } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 
 import { FULFILLMENT_OPTIONS, OrderTracking } from '../../../models/restaurant.models';
