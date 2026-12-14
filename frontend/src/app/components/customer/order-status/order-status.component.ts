@@ -1,6 +1,6 @@
 import { CurrencyPipe } from '@angular/common';
 import { HttpErrorResponse } from '@angular/common/http';
-import { Component, OnInit, computed, inject, input, signal, DOCUMENT } from '@angular/core';
+import { Component, OnInit, computed, inject, input, signal, DOCUMENT, ChangeDetectionStrategy } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 
 import { FULFILLMENT_OPTIONS, OrderTracking } from '../../../models/restaurant.models';
@@ -27,6 +27,7 @@ const CONFETTI_COLORS = ['#ff4a1c', '#ffc531', '#ff2e7e', '#7c3aed'];
   selector: 'app-order-status',
   imports: [CurrencyPipe, RouterLink],
   templateUrl: './order-status.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './order-status.component.css'
 })
 export class OrderStatusComponent implements OnInit {

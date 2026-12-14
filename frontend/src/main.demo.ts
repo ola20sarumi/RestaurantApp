@@ -2,7 +2,7 @@
 // replaced by an in-browser stand-in (src/demo). scripts/build-demo.mjs turns the build into one shareable HTML page.
 import { registerLocaleData } from '@angular/common';
 import localeEnNg from '@angular/common/locales/en-NG';
-import { provideHttpClient, withInterceptors } from '@angular/common/http';
+import { provideHttpClient, withInterceptors, withXhr } from '@angular/common/http';
 import { DEFAULT_CURRENCY_CODE, LOCALE_ID, provideZoneChangeDetection } from '@angular/core';
 import { bootstrapApplication } from '@angular/platform-browser';
 import { provideRouter, withComponentInputBinding, withHashLocation } from '@angular/router';
@@ -31,7 +31,7 @@ bootstrapApplication(AppComponent, {
   providers: [
     provideZoneChangeDetection({ eventCoalescing: true }),
     provideRouter(demoRoutes, withComponentInputBinding(), withHashLocation()),
-    provideHttpClient(withInterceptors([authInterceptor, demoBackendInterceptor])),
+    provideHttpClient(withXhr(), withInterceptors([authInterceptor, demoBackendInterceptor])),
     { provide: LOCALE_ID, useValue: 'en-NG' },
     { provide: DEFAULT_CURRENCY_CODE, useValue: 'NGN' }
   ]

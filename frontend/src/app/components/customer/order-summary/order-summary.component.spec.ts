@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 
 import { CartItem } from '../../../models/restaurant.models';
@@ -18,6 +18,7 @@ const items: CartItem[] = [
 
 @Component({
   imports: [OrderSummaryComponent],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `<app-order-summary [items]="items" [total]="14500"><a class="edit-link" href="/cart">Edit cart</a></app-order-summary>`
 })
 class HostComponent {

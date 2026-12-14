@@ -1,6 +1,6 @@
 import { CurrencyPipe } from '@angular/common';
 import { HttpErrorResponse } from '@angular/common/http';
-import { Component, OnInit, computed, inject, signal } from '@angular/core';
+import { Component, OnInit, computed, inject, signal, ChangeDetectionStrategy } from '@angular/core';
 import { FormsModule, NgForm } from '@angular/forms';
 import { forkJoin } from 'rxjs';
 
@@ -16,6 +16,7 @@ type CategoryDraft = CategoryRequest & { id: number | null };
   selector: 'app-menu-admin',
   imports: [CurrencyPipe, FormsModule],
   templateUrl: './menu-admin.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './menu-admin.component.css'
 })
 export class MenuAdminComponent implements OnInit {

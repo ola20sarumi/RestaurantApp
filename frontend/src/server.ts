@@ -12,6 +12,9 @@ const serverDistFolder = dirname(fileURLToPath(import.meta.url));
 const browserDistFolder = resolve(serverDistFolder, '../browser');
 
 const app = express();
+// X-Forwarded-* headers aren't trusted: the server isn't behind a reverse proxy (docker-compose publishes it directly),
+// so any client could set them. If it's put behind one that sets them, add trustProxyHeaders, see
+// https://angular.dev/best-practices/security#configuring-trusted-proxy-headers
 const angularApp = new AngularNodeAppEngine();
 
 /**

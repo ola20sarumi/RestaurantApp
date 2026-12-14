@@ -1,4 +1,4 @@
-import { Component, OnInit, inject, signal } from '@angular/core';
+import { Component, OnInit, inject, signal, ChangeDetectionStrategy } from '@angular/core';
 
 import { ORDER_STATUSES, Order, OrderStatus } from '../../../models/restaurant.models';
 import { OrderService } from '../../../services/order.service';
@@ -8,6 +8,7 @@ import { OrderCardComponent } from '../order-card/order-card.component';
   selector: 'app-dashboard',
   imports: [OrderCardComponent],
   templateUrl: './dashboard.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './dashboard.component.css'
 })
 export class DashboardComponent implements OnInit {
