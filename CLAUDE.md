@@ -50,6 +50,8 @@ Online payment needs `Paystack:SecretKey` (and `Paystack:CallbackUrl`, set for d
 
 ### Frontend (run from `frontend/`)
 
+**Lock file and npm versions:** CI and the Docker image install with `npm ci` using the npm that ships with Node 22 (npm 10), which rejects a `package-lock.json` written by npm 11 when optional peer dependencies differ ("Missing: … from lock file"). After changing dependencies with a newer npm (including through `ng update`), rewrite the lock with `npx -y npm@10 install --package-lock-only --ignore-scripts` and check `npx -y npm@10 ci --dry-run` passes.
+
 ```bash
 npm install
 npm start                          # ng serve → http://localhost:4200
