@@ -5,6 +5,7 @@ A full-stack restaurant ordering system. Customers browse the menu, build a cart
 **[▶ Try the live demo](https://ola20sarumi.github.io/RestaurantApp/)**: runs entirely in your browser, nothing to install. **[📖 Browse the Storybook](https://main--6ae88aa2ee7b92144381fd43.chromatic.com)**: every UI component and page state, published from `main`.
 
 [![Playwright Tests](https://github.com/ola20sarumi/RestaurantApp/actions/workflows/playwright.yml/badge.svg)](https://github.com/ola20sarumi/RestaurantApp/actions/workflows/playwright.yml)
+[![Backend Tests](https://github.com/ola20sarumi/RestaurantApp/actions/workflows/backend-tests.yml/badge.svg)](https://github.com/ola20sarumi/RestaurantApp/actions/workflows/backend-tests.yml)
 [![Storybook & Chromatic](https://github.com/ola20sarumi/RestaurantApp/actions/workflows/chromatic.yml/badge.svg)](https://github.com/ola20sarumi/RestaurantApp/actions/workflows/chromatic.yml)
 [![Chromatic](https://img.shields.io/badge/Chromatic-visual%20tests-FC521F?logo=chromatic&logoColor=white)](https://www.chromatic.com/library?appId=6ae88aa2ee7b92144381fd43)
 ![.NET 10](https://img.shields.io/badge/.NET-10-512BD4?logo=dotnet)
@@ -88,6 +89,7 @@ Open `dist/demo/restaurant-demo.html` in any browser, or share the file. A banne
 - **Server-side pricing**: the client sends only product IDs and quantities, and the API works out the total.
 - **Safe payment confirmation**: an order is marked paid only when Paystack confirms the exact amount and currency, through the redirect check or a signed webhook (HMAC-SHA512). Both paths are idempotent.
 - **Consistent errors**: every error is returned as RFC 7807 problem details JSON.
+- **Backend tests** (xUnit) send real HTTP requests through the whole API, against SQL Server and a fake Paystack: pricing, validation, payments, the webhook signature, reports and role checks.
 - **End-to-end tests** in Playwright run on every push and pull request, against a real SQL Server and a fake Paystack.
 - **Component tests**: Storybook stories with interaction tests for the UI components and pages, and visual regression tests in Chromatic.
 
@@ -102,7 +104,7 @@ Open `dist/demo/restaurant-demo.html` in any browser, or share the file. A banne
 | Data | Entity Framework Core 10 with SQL Server |
 | Auth | JWT bearer tokens (HS256), ASP.NET Core `PasswordHasher` |
 | Payments | Paystack (initialize, verify, webhook) |
-| Testing | Playwright (e2e), Storybook 10 interaction tests, Chromatic (visual regression), Karma + Jasmine (unit) |
+| Testing | xUnit v3 + `WebApplicationFactory` (backend), Playwright (e2e), Storybook 10 interaction tests, Chromatic (visual regression), Karma + Jasmine (unit) |
 | CI | GitHub Actions with a SQL Server 2022 service container |
 
 ---
@@ -264,6 +266,26 @@ Rules: `Takeout` and `Delivery` need a phone number, `Delivery` also needs an ad
 
 ## Testing
 
+### Backend tests (xUnit)
+
+```bash
+cd backend.Tests
+dotnet test                                    # all tests
+dotnet test --filter-class backend.Tests.PaymentsTests
+```
+
+The tests in `backend.Tests/` start the real API in memory with `WebApplicationFactory` and call it over HTTP, so routing, validation, authorization, the controllers and EF Core are all exercised. They run against **`RestaurantDb_Tests`** on your local SQL Server, which is deleted and recreated from the migrations at the start of every run; to refuse to delete anything else, they stop unless the database name ends in `_Tests`. Set `TEST_CONNECTION_STRING` to use another server. Paystack is replaced by a fake HTTP handler (`Infrastructure/FakePaystack.cs`), and staff log in with the development accounts. Your own API can keep running while they do.
+
+| Test class | Covers |
+|---|---|
+| `OrdersTests` | Server-side pricing, price snapshots, checkout validation rules, order statuses, marking counter orders paid, hiding unpaid online orders |
+| `PaymentsTests` | Paystack initialize (amount in kobo, placeholder email), verify and webhook: paid only for the exact amount and currency, HMAC signature checks, idempotency, no contact details in order tracking |
+| `OrderReportTests` | Revenue and counts, per-type and per-day rows, time zones, range validation |
+| `AuthTests` | Login, identical errors for wrong password and unknown user, forged and expired tokens |
+| `MenuTests` | Admin-only menu changes, hidden products, deletes that would lose order history |
+
+`dotnet test` uses Microsoft.Testing.Platform, switched on for the repo in `global.json` (required by the .NET 10 SDK for xUnit v3).
+
 ### End-to-end (Playwright)
 
 ```bash
@@ -333,7 +355,7 @@ CHROMATIC_PROJECT_TOKEN=<token> npm run chromatic   # publish to Chromatic from 
 
 ### Continuous integration
 
-[`.github/workflows/playwright.yml`](.github/workflows/playwright.yml) runs the full e2e suite on every push and pull request to `main`, against a throwaway SQL Server 2022 container. [`.github/workflows/chromatic.yml`](.github/workflows/chromatic.yml) runs on pushes and pull requests that change the frontend: one job runs the Storybook interaction tests, and another publishes Storybook to Chromatic. Chromatic uses TurboSnap, so only stories affected by a change are snapshotted. Visual changes wait for review in Chromatic instead of failing the job, and changes merged to `main` become the new baseline. Without the `CHROMATIC_PROJECT_TOKEN` secret (for example, on pull requests from forks), the Chromatic job is skipped. [`.github/workflows/docker.yml`](.github/workflows/docker.yml) builds and runs the Docker Compose stack, and [`.github/workflows/pages.yml`](.github/workflows/pages.yml) publishes the demo.
+[`.github/workflows/backend-tests.yml`](.github/workflows/backend-tests.yml) runs the backend tests on pushes and pull requests that change the backend, against a throwaway SQL Server 2022 container. [`.github/workflows/playwright.yml`](.github/workflows/playwright.yml) runs the full e2e suite on every push and pull request to `main`, against a throwaway SQL Server 2022 container. [`.github/workflows/chromatic.yml`](.github/workflows/chromatic.yml) runs on pushes and pull requests that change the frontend: one job runs the Storybook interaction tests, and another publishes Storybook to Chromatic. Chromatic uses TurboSnap, so only stories affected by a change are snapshotted. Visual changes wait for review in Chromatic instead of failing the job, and changes merged to `main` become the new baseline. Without the `CHROMATIC_PROJECT_TOKEN` secret (for example, on pull requests from forks), the Chromatic job is skipped. [`.github/workflows/docker.yml`](.github/workflows/docker.yml) builds and runs the Docker Compose stack, and [`.github/workflows/pages.yml`](.github/workflows/pages.yml) publishes the demo.
 
 ---
 
@@ -351,6 +373,7 @@ RestaurantApp/
 │   ├── Payments/                Paystack client and options
 │   ├── Program.cs               Startup: CORS, JWT, EF Core, OpenAPI
 │   └── backend.http             Sample requests
+├── backend.Tests/               xUnit tests for the API (WebApplicationFactory, fake Paystack)
 ├── frontend/                    Angular 19 app with SSR
 │   ├── .storybook/              Storybook configuration
 │   ├── src/app/
