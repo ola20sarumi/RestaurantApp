@@ -182,6 +182,7 @@ Settings are read from `appsettings*.json`, [user secrets](https://learn.microso
 | `AI:ModelDigest` | No | The model's digest (Ollama: the ID in `ollama list`), logged with every AI call so results can be traced to exact weights |
 | `AI:ApiKey` | For hosted models | Provider API key; Ollama needs none. Never commit it. |
 | `AI:TimeoutSeconds` | No | How long one model call may take (default 60) |
+| `AI:Features:<Name>` | Per feature | Switches one AI feature on, e.g. `AI:Features:OrderingAssistant` = `true`. Off when missing, and always off without `AI:Endpoint` and `AI:Model`. A switched-off or failing feature answers `503` and the rest of the app works as usual. Changes apply without a restart. |
 
 The frontend's API address lives in one place: `frontend/src/app/api.config.ts` (`API_BASE_URL`).
 
@@ -246,6 +247,7 @@ Base URL in development: `http://localhost:5044/api`. The OpenAPI document is at
 | `POST` | `/payments/{reference}/verify` | Public | Confirm a payment and get order tracking info |
 | `POST` | `/payments/webhook` | Paystack | Signed payment webhook |
 | `POST` | `/auth/login` | Public | Staff login, returns a JWT |
+| `GET` | `/ai/features` | Public | Which AI features are switched on, e.g. `{ "orderingAssistant": false }` |
 
 **Example: place an order**
 

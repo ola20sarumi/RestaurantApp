@@ -26,6 +26,11 @@ public class AiOptions
     // How long one model call may take before it fails; customers are waiting on it.
     public int TimeoutSeconds { get; set; } = 60;
 
+    // One switch per AI feature (names in AiFeatures), e.g. "AI:Features:OrderingAssistant": true. A feature is on only
+    // when AI is configured AND its switch is true; a missing switch means off. Switches are re-read when configuration
+    // changes, so a feature can be turned off without a restart (Endpoint and Model need one).
+    public Dictionary<string, bool> Features { get; set; } = new(StringComparer.OrdinalIgnoreCase);
+
     public bool IsConfigured =>
         Uri.TryCreate(Endpoint, UriKind.Absolute, out _) && !string.IsNullOrWhiteSpace(Model);
 }
