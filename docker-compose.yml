@@ -6,9 +6,12 @@
 
 services:
   db:
-    image: mcr.microsoft.com/mssql/server:2022-latest
+    image: mcr.microsoft.com/mssql/server:2025-latest
     environment:
       ACCEPT_EULA: "Y"
+      # Without MSSQL_PID the image runs the Developer edition, which may not be used in production.
+      # Express is free and enough for one restaurant; override with MSSQL_PID (e.g. Standard) if licensed.
+      MSSQL_PID: ${MSSQL_PID:-Express}
       MSSQL_SA_PASSWORD: ${MSSQL_SA_PASSWORD:-Restaurant_Dev_Pass1}
     volumes:
       - db-data:/var/opt/mssql

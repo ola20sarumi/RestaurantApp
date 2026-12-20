@@ -11,9 +11,11 @@ jobs:
     services:
       # Throwaway SQL Server for the e2e run; the SA password only exists inside this job.
       sqlserver:
-        image: mcr.microsoft.com/mssql/server:2022-latest
+        image: mcr.microsoft.com/mssql/server:2025-latest
         env:
           ACCEPT_EULA: Y
+          # Same edition as docker-compose.yml, so the tests run against the limits of production.
+          MSSQL_PID: Express
           MSSQL_SA_PASSWORD: Ci_Test_Passw0rd!
         ports:
           - 1433:1433

@@ -86,7 +86,7 @@ docker compose up --build          # site → http://localhost:4200, API → htt
 docker compose down -v             # stop and delete the database volume
 ```
 
-`docker-compose.yml` runs SQL Server (`db`), a one-off `migrate` service, the API (`api`, container port 8080) and the SSR site (`web`, container port 4000, published on 4200 because that's the origin the Development CORS settings allow). `migrate` runs the EF Core migration bundle built into the API image (`backend/Dockerfile` → `/app/efbundle`), which also seeds the sample menu and staff logins. Compose uses `ASPNETCORE_ENVIRONMENT=Development` (dev JWT key, dev logins), so it's for local use only; the SA password defaults to a dev value and can be overridden with `MSSQL_SA_PASSWORD`. Inside the `web` container `localhost:5044` is the container itself, so the SSR server sends API calls to `API_INTERNAL_URL` (`http://api:8080/api`) instead: `serverApiInterceptor` (`services/server-api.interceptor.ts`) rewrites URLs on the server only, and the browser still uses `API_BASE_URL`.
+`docker-compose.yml` runs SQL Server 2025 (`db`; `MSSQL_PID` defaults to `Express`, because without it the image runs the Developer edition, which can't be used in production), a one-off `migrate` service, the API (`api`, container port 8080) and the SSR site (`web`, container port 4000, published on 4200 because that's the origin the Development CORS settings allow). `migrate` runs the EF Core migration bundle built into the API image (`backend/Dockerfile` → `/app/efbundle`), which also seeds the sample menu and staff logins. Compose uses `ASPNETCORE_ENVIRONMENT=Development` (dev JWT key, dev logins), so it's for local use only; the SA password defaults to a dev value and can be overridden with `MSSQL_SA_PASSWORD`. Inside the `web` container `localhost:5044` is the container itself, so the SSR server sends API calls to `API_INTERNAL_URL` (`http://api:8080/api`) instead: `serverApiInterceptor` (`services/server-api.interceptor.ts`) rewrites URLs on the server only, and the browser still uses `API_BASE_URL`.
 
 ### Frontend ↔ API
 
@@ -111,7 +111,7 @@ docker compose down -v             # stop and delete the database volume
 
 ## Architecture
 
-- **Database**: SQL Server via `ConnectionStrings:DefaultConnection` in `appsettings.json` — `Server=localhost;Database=RestaurantDb;Trusted_Connection=True` (Windows auth, local default instance).
+- **Database**: SQL Server 2025 (Docker and CI run the `2025-latest` image as Express; 2025 is needed for the vector search planned in Phase 9) via `ConnectionStrings:DefaultConnection` in `appsettings.json` — `Server=localhost;Database=RestaurantDb;Trusted_Connection=True` (Windows auth, local default instance).
 - **`Data/AppDbContext.cs`**: single DbContext exposing `Categories`, `Products`, `Orders`, `OrderItems`, `Users` (`Username` unique, max 50 characters). All money columns (`Product.Price`, `Order.TotalAmount`, `OrderItem.UnitPrice`) are configured to `decimal(18,2)` here — add the same precision config for any new decimal properties.
 - **Domain model** (`Models/`, convention-based EF mapping, no data annotations):
   - `Category` 1→many `Product`

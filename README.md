@@ -105,7 +105,7 @@ Open `dist/demo/restaurant-demo.html` in any browser, or share the file. A banne
 | Auth | JWT bearer tokens (HS256), ASP.NET Core `PasswordHasher` |
 | Payments | Paystack (initialize, verify, webhook) |
 | Testing | xUnit v3 + `WebApplicationFactory` (backend), Playwright (e2e), Storybook 10 interaction tests, Chromatic (visual regression), Karma + Jasmine (unit) |
-| CI | GitHub Actions with a SQL Server 2022 service container |
+| CI | GitHub Actions with a SQL Server 2025 (Express) service container |
 
 ---
 
@@ -115,7 +115,7 @@ Open `dist/demo/restaurant-demo.html` in any browser, or share the file. A banne
 
 - [.NET 10 SDK](https://dotnet.microsoft.com/download)
 - [Node.js](https://nodejs.org/) 22.22.3+ or 24.15+ and npm (required by Angular 22)
-- SQL Server (LocalDB, Express, Developer or Docker)
+- SQL Server 2025 (Express, Developer, LocalDB or Docker). 2022 still runs the app today, but the planned AI features need 2025's vector search
 - EF Core CLI: `dotnet tool install --global dotnet-ef`
 - *(Optional)* a [Paystack](https://paystack.com) test account for online payments
 
@@ -355,7 +355,7 @@ CHROMATIC_PROJECT_TOKEN=<token> npm run chromatic   # publish to Chromatic from 
 
 ### Continuous integration
 
-[`.github/workflows/backend-tests.yml`](.github/workflows/backend-tests.yml) runs the backend tests on pushes and pull requests that change the backend, against a throwaway SQL Server 2022 container. [`.github/workflows/playwright.yml`](.github/workflows/playwright.yml) runs the full e2e suite on every push and pull request to `main`, against a throwaway SQL Server 2022 container. [`.github/workflows/chromatic.yml`](.github/workflows/chromatic.yml) runs on pushes and pull requests that change the frontend: one job runs the Storybook interaction tests, and another publishes Storybook to Chromatic. Chromatic uses TurboSnap, so only stories affected by a change are snapshotted. Visual changes wait for review in Chromatic instead of failing the job, and changes merged to `main` become the new baseline. Without the `CHROMATIC_PROJECT_TOKEN` secret (for example, on pull requests from forks), the Chromatic job is skipped. [`.github/workflows/docker.yml`](.github/workflows/docker.yml) builds and runs the Docker Compose stack, and [`.github/workflows/pages.yml`](.github/workflows/pages.yml) publishes the demo.
+[`.github/workflows/backend-tests.yml`](.github/workflows/backend-tests.yml) runs the backend tests on pushes and pull requests that change the backend, against a throwaway SQL Server 2025 Express container. [`.github/workflows/playwright.yml`](.github/workflows/playwright.yml) runs the full e2e suite on every push and pull request to `main`, against a throwaway SQL Server 2025 Express container. [`.github/workflows/chromatic.yml`](.github/workflows/chromatic.yml) runs on pushes and pull requests that change the frontend: one job runs the Storybook interaction tests, and another publishes Storybook to Chromatic. Chromatic uses TurboSnap, so only stories affected by a change are snapshotted. Visual changes wait for review in Chromatic instead of failing the job, and changes merged to `main` become the new baseline. Without the `CHROMATIC_PROJECT_TOKEN` secret (for example, on pull requests from forks), the Chromatic job is skipped. [`.github/workflows/docker.yml`](.github/workflows/docker.yml) builds and runs the Docker Compose stack, and [`.github/workflows/pages.yml`](.github/workflows/pages.yml) publishes the demo.
 
 ---
 
