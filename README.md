@@ -296,7 +296,7 @@ npm run e2e -- tests/checkout.spec.ts
 npx playwright show-report
 ```
 
-Playwright always starts its own API, and starts the Angular dev server and a **fake Paystack** (`tests/fake-paystack.mjs`) unless they're already running.
+Playwright always starts its own API, and starts the Angular dev server, a **fake Paystack** (`tests/fake-paystack.mjs`) and a **fake AI server** (`tests/fake-ai.mjs`) unless they're already running. The fake AI server speaks the OpenAI-compatible Chat Completions API (which Ollama also serves) and answers predictably, so AI features can be tested without a real model. Tests steer it with instructions in the message, such as `[fake:tool search_menu {"query":"rice"}]` or `[fake:error 503]`, and can read what the API sent it (see the comment at the top of the file).
 
 The tests never touch your development database. Playwright runs the API against a **separate test database**, `RestaurantDb_E2E` on your local SQL Server, which it creates, migrates and seeds before the run (CI does the same on a throwaway SQL Server container). To put it on another server, set `E2E_CONNECTION_STRING`:
 
@@ -315,6 +315,7 @@ Stop your own API before running the tests. Playwright always starts its own API
 | `cashier.spec.ts` | Order queue and status changes |
 | `auth.spec.ts` | Staff login and route guards |
 | `reports.spec.ts` | Sales reports |
+| `fake-ai.spec.ts` | The fake AI server the AI features will be tested against |
 
 ### Unit tests
 
