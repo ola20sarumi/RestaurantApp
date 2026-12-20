@@ -122,6 +122,10 @@ docker compose down -v             # stop and delete the database volume
 - Navigation properties form cycles (`Category.Products` ↔ `Product.Category`, `Order.Items` ↔ `OrderItem.Order`). `Program.cs` sets `ReferenceHandler.IgnoreCycles`, so back-references serialize as `null` instead of throwing.
 - Migrations live in `Migrations/` (namespace `backend.Migrations`); root namespace is `backend`.
 
+## AI features
+
+Before building any AI feature, read `docs/ai-threat-model.md` (based on the OWASP Top 10 for LLM Applications 2026). Its ground rules are design decisions, not suggestions: the model gets no more power than an anonymous customer; prices, totals, availability and payment come from server code; the customer confirms any cart change outside the model; customer details never reach the model or AI logs; nothing in a prompt is secret; model output is rendered as plain text; every AI endpoint has rate, size, time and tool-step limits and returns 503 problem details when off or unavailable. Check each AI PR against the review checklist at the end of that document, test with the fake AI server (including `[fake:tool …]` calls with bad arguments), and update the document in the same PR when the design changes.
+
 ## Repository note
 
 `RestaurantApp/` is its own git repository (branch `main`).
