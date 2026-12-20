@@ -46,7 +46,9 @@ public static class AiServiceCollectionExtensions
                     Transport = new HttpClientPipelineTransport(httpClient),
                 });
 
+            // The first layer added is the outermost: personal data is masked before anything else sees the messages.
             return new ChatClientBuilder(openAi.GetChatClient(options.Model).AsIChatClient())
+                .Use(inner => new PrivacyChatClient(inner))
                 .Use(inner => new SafeLoggingChatClient(
                     inner, provider.GetRequiredService<ILogger<SafeLoggingChatClient>>(), options))
                 .Build(provider);

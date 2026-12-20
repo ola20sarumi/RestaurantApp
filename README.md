@@ -378,7 +378,8 @@ RestaurantApp/
 │   ├── Dtos/                    Request and response models
 │   ├── Migrations/              EF Core migrations
 │   ├── Models/                  Category, Product, Order, OrderItem, User
-│   ├── AI/                      The one IChatClient for AI features: options, safe logging, timeout
+│   ├── AI/                      The one IChatClient for AI features: options, privacy masking, safe logging,
+│   │                            timeout, feature switches and the AI-safe order view
 │   ├── Payments/                Paystack client and options
 │   ├── Program.cs               Startup: CORS, JWT, EF Core, OpenAPI
 │   └── backend.http             Sample requests
