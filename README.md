@@ -177,6 +177,11 @@ Settings are read from `appsettings*.json`, [user secrets](https://learn.microso
 | `Paystack:SecretKey` | For online pay | Paystack secret key (`sk_test_…` / `sk_live_…`). Without it, online payment is switched off and "Pay now" returns 503. |
 | `Paystack:CallbackUrl` | For online pay | Where Paystack sends customers back to; `{reference}` is replaced with the order reference, e.g. `https://<frontend>/order/{reference}` |
 | `Paystack:PhoneOnlyEmailDomain` | No | Domain used to build an email for phone-only payers (default `example.com`) |
+| `AI:Endpoint` | For AI | Base URL of an OpenAI-compatible model API, e.g. Ollama's `http://localhost:11434/v1`. Without it and `AI:Model`, AI features are off. |
+| `AI:Model` | For AI | Model name as the provider knows it, e.g. an Ollama tag. Empty in development until a model is chosen by evals. |
+| `AI:ModelDigest` | No | The model's digest (Ollama: the ID in `ollama list`), logged with every AI call so results can be traced to exact weights |
+| `AI:ApiKey` | For hosted models | Provider API key; Ollama needs none. Never commit it. |
+| `AI:TimeoutSeconds` | No | How long one model call may take (default 60) |
 
 The frontend's API address lives in one place: `frontend/src/app/api.config.ts` (`API_BASE_URL`).
 
@@ -371,6 +376,7 @@ RestaurantApp/
 │   ├── Dtos/                    Request and response models
 │   ├── Migrations/              EF Core migrations
 │   ├── Models/                  Category, Product, Order, OrderItem, User
+│   ├── AI/                      The one IChatClient for AI features: options, safe logging, timeout
 │   ├── Payments/                Paystack client and options
 │   ├── Program.cs               Startup: CORS, JWT, EF Core, OpenAPI
 │   └── backend.http             Sample requests

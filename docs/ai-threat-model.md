@@ -265,7 +265,7 @@ How strongly each risk applies to each feature: **H** high, **M** medium, **L** 
 
 | Roadmap step | Controls it must include |
 |---|---|
-| Phase 8: one model interface (`IChatClient`) | Model call timeout; model and digest in config; log of tool name, outcome, timing and tokens without text |
+| Phase 8: one model interface (`IChatClient`) | **Done:** model call timeout, no retries; model and digest in config; log of tool names, outcome, timing and tokens without text (`backend/AI/`, tested in `AiChatClientTests`) |
 | Phase 8: AI config switch and 503 | 503 problem details when off, unreachable, timed out or overloaded; tests with `[fake:error]` and `[fake:delay]` |
 | Phase 8: privacy rule | Filtered order-status view; masking of phones and emails; no text in AI logs; the `fakeAiRequestsContaining()` e2e test |
 | Phase 9: ordering assistant | Fixed tool set; tool name and argument validation; step limit; proposals only, with customer confirmation; rate and size limits; invisible-character removal; plain-text rendering; no allergy claims |
