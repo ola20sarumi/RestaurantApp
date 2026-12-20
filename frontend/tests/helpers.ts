@@ -88,6 +88,30 @@ export async function sendPaystackWebhook(request: APIRequestContext, event: obj
   });
 }
 
+/** The fake AI model server (tests/fake-ai.mjs), its OpenAI-compatible base URL, and its API key. */
+export const FAKE_AI_URL = 'http://localhost:5056/';
+export const FAKE_AI_BASE_URL = `${FAKE_AI_URL}v1/`;
+export const FAKE_AI_KEY = 'fake-ai-key';
+
+/**
+ * The chat requests the fake AI received whose body contains `text`. Use a unique string from the test (such as a
+ * uniqueName()) so requests from tests running in parallel are left out. An empty result means nothing containing
+ * `text` was sent to the model: that's how the privacy tests check customer details never reach it.
+ */
+export async function fakeAiRequestsContaining(request: APIRequestContext, text: string): Promise<FakeAiChatRequest[]> {
+  const response = await request.get(`${FAKE_AI_URL}requests`, { params: { contains: text } });
+  expect(response.ok()).toBeTruthy();
+  return (await response.json()) as FakeAiChatRequest[];
+}
+
+/** The parts of an OpenAI-style chat request the tests look at. */
+export interface FakeAiChatRequest {
+  model: string;
+  messages: { role: string; content: unknown; tool_call_id?: string }[];
+  tools?: { type: 'function'; function: { name: string; description?: string; parameters?: unknown } }[];
+  stream?: boolean;
+}
+
 /** Dev staff accounts seeded from backend/appsettings.Development.json. */
 export const STAFF = {
   admin: { username: 'admin', password: 'Admin123!' },

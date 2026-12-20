@@ -86,6 +86,12 @@ export default defineConfig({
       reuseExistingServer: !process.env['CI'],
     },
     {
+      // Stands in for the AI model server (see tests/fake-ai.mjs): OpenAI-compatible, scripted by the tests.
+      command: 'node tests/fake-ai.mjs',
+      url: 'http://localhost:5056/health',
+      reuseExistingServer: !process.env['CI'],
+    },
+    {
       // Builds the API, creates or updates the test database (migrations + seed menu and staff logins), then starts
       // the API on it.
       command: 'dotnet build ../backend && dotnet ef database update --project ../backend --no-build'

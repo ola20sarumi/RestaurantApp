@@ -112,7 +112,7 @@ The next two phases keep the same way of working: one pull request per change, C
 
 **Goal:** a supported, testable base for AI work.
 
-**Status:** in progress. Done so far: the backend tests, a security fix and the Angular upgrades (#21–#25), and SQL Server 2025. Next: the fake AI server and AI threat model.
+**Status:** in progress. Done so far: the backend tests, a security fix and the Angular upgrades (#21–#25), SQL Server 2025 and the fake AI server. Next: the AI threat model.
 
 - [x] Add a backend test project (xUnit): 61 tests through the real API against SQL Server, with a fake Paystack, run in CI on every backend change (#22)
 - [x] Fix two high-severity .NET package advisories (`System.Security.Cryptography.Pkcs`, `Microsoft.Bcl.Cryptography`) by updating to .NET 10.0.16 packages (#21)
@@ -120,6 +120,8 @@ The next two phases keep the same way of working: one pull request per change, C
 - [x] Upgrade SQL Server from 2022 to 2025, needed for vector search: Docker and both CI workflows use the `2025-latest` image
   - [x] Set the SQL Server edition explicitly in Docker: without `MSSQL_PID`, the image runs the Developer edition, which can't be used in production (Express is free and enough for one restaurant)
 - [ ] Add a fake AI server for Playwright, like the fake Paystack, and a threat model for AI risks based on the OWASP Top 10 for LLM applications
+  - [x] Fake AI server (`tests/fake-ai.mjs`): OpenAI-compatible, as served by Ollama, with streaming, tool calls, scripted errors and delays, and a log of what it received
+  - [ ] Threat model
 - [ ] Call models through one interface (`IChatClient` from Microsoft.Extensions.AI), so the model or provider can change without touching the features
 - [ ] AI is optional: each AI feature has a config switch, and when it's off or the model is unreachable the endpoint returns a 503 problem-details message and the rest of the app works as before, the same way Paystack does
 - [ ] Privacy rule: customer names, phone numbers, emails and addresses are never sent to a model or written to AI logs
