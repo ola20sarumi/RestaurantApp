@@ -1,5 +1,6 @@
 using System.ClientModel;
 using System.ClientModel.Primitives;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.AI;
 using Microsoft.Extensions.Options;
 using OpenAI;
@@ -16,6 +17,10 @@ public static class AiServiceCollectionExtensions
     public static IServiceCollection AddAi(this IServiceCollection services, IConfiguration configuration)
     {
         services.Configure<AiOptions>(configuration.GetSection(AiOptions.SectionName));
+
+        // Per-feature switches ([AiFeature] on endpoints), and a 503 problem-details answer whenever the model fails.
+        services.AddSingleton<AiFeatureSwitch>();
+        services.Configure<MvcOptions>(mvc => mvc.Filters.Add<AiUnavailableExceptionFilter>());
 
         // The timeout is enforced by the OpenAI client (NetworkTimeout), so the HttpClient's own is turned off.
         services.AddHttpClient(HttpClientName, client => client.Timeout = Timeout.InfiniteTimeSpan);

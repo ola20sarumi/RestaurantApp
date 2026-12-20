@@ -266,7 +266,7 @@ How strongly each risk applies to each feature: **H** high, **M** medium, **L** 
 | Roadmap step | Controls it must include |
 |---|---|
 | Phase 8: one model interface (`IChatClient`) | **Done:** model call timeout, no retries; model and digest in config; log of tool names, outcome, timing and tokens without text (`backend/AI/`, tested in `AiChatClientTests`) |
-| Phase 8: AI config switch and 503 | 503 problem details when off, unreachable, timed out or overloaded; tests with `[fake:error]` and `[fake:delay]` |
+| Phase 8: AI config switch and 503 | **Done:** 503 problem details when switched off, not configured, unreachable, failing or timed out (`[AiFeature]`, `AiUnavailableExceptionFilter`, tested in `AiFeatureSwitchTests` with the fake model failing and stalling). The 503 for an *overloaded* model comes with the rate and concurrency limits of the ordering assistant |
 | Phase 8: privacy rule | Filtered order-status view; masking of phones and emails; no text in AI logs; the `fakeAiRequestsContaining()` e2e test |
 | Phase 9: ordering assistant | Fixed tool set; tool name and argument validation; step limit; proposals only, with customer confirmation; rate and size limits; invisible-character removal; plain-text rendering; no allergy claims |
 | Phase 9: RAG | Only public content embedded; query-time filtering; normalisation; embedding model recorded; re-embedding on change |

@@ -72,6 +72,11 @@ Authorization: Bearer {{token}}
 POST {{backend_HostAddress}}/api/orders/1/mark-paid
 Authorization: Bearer {{token}}
 
+### Which AI features are switched on (public)
+
+GET {{backend_HostAddress}}/api/ai/features
+Accept: application/json
+
 ### Admin: sales report for a date range in a time zone
 
 GET {{backend_HostAddress}}/api/orders/report?from=2026-01-01&to=2026-01-31&timeZone=Africa/Lagos

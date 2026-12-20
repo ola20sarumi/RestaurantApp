@@ -51,6 +51,8 @@ public class ApiFactory : WebApplicationFactory<Program>, IAsyncLifetime
             ["AI:ModelDigest"] = FakeAiModel.ModelDigest,
             ["AI:ApiKey"] = FakeAiModel.ApiKey,
             ["AI:TimeoutSeconds"] = "2",
+            [$"AI:Features:{AiFeatures.OrderingAssistant}"] = "true",
+            [$"AI:Features:{AiProbeController.OnFeature}"] = "true",
         }));
 
         builder.ConfigureLogging(logging => logging.AddProvider(Logs));
@@ -60,6 +62,8 @@ public class ApiFactory : WebApplicationFactory<Program>, IAsyncLifetime
             services.AddHttpClient<PaystackClient>().ConfigurePrimaryHttpMessageHandler(Paystack.CreateHandler);
             services.AddHttpClient(AiServiceCollectionExtensions.HttpClientName)
                 .ConfigurePrimaryHttpMessageHandler(Ai.CreateHandler);
+            // Test-only endpoints, such as the stand-in AI feature in AiProbeController.
+            services.AddControllers().AddApplicationPart(typeof(ApiFactory).Assembly);
         });
     }
 
