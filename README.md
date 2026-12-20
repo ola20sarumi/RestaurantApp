@@ -375,6 +375,7 @@ RestaurantApp/
 │   ├── Program.cs               Startup: CORS, JWT, EF Core, OpenAPI
 │   └── backend.http             Sample requests
 ├── backend.Tests/               xUnit tests for the API (WebApplicationFactory, fake Paystack)
+├── docs/                        Screenshots and the AI threat model (ai-threat-model.md)
 ├── frontend/                    Angular 22 app with SSR
 │   ├── .storybook/              Storybook configuration
 │   ├── src/app/
@@ -389,8 +390,9 @@ RestaurantApp/
 │   │   └── api.config.ts        API base URL
 │   ├── src/demo/                In-browser stand-in for the API (demo build and page stories)
 │   ├── src/stories/             Shared story data and demo-API setup
-│   └── tests/                   Playwright e2e tests
-└── .github/workflows/           CI
+│   └── tests/                   Playwright e2e tests, fake Paystack and fake AI server
+├── .github/workflows/           CI
+└── ROADMAP.md                   Project history and plan
 ```
 
 ---
