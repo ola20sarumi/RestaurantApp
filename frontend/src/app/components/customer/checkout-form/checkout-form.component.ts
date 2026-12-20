@@ -2,6 +2,7 @@ import { CurrencyPipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, ElementRef, input, output, viewChild } from '@angular/core';
 import { FormsModule, NgForm } from '@angular/forms';
 
+import { ReplayAnimationDirective } from '../../../directives/replay-animation.directive';
 import { CustomerDetails, FULFILLMENT_OPTIONS, FulfillmentType, PaymentMethod } from '../../../models/restaurant.models';
 
 /**
@@ -10,7 +11,7 @@ import { CustomerDetails, FULFILLMENT_OPTIONS, FulfillmentType, PaymentMethod } 
  */
 @Component({
   selector: 'app-checkout-form',
-  imports: [CurrencyPipe, FormsModule],
+  imports: [CurrencyPipe, FormsModule, ReplayAnimationDirective],
   templateUrl: './checkout-form.component.html',
   styleUrl: './checkout-form.component.css',
   changeDetection: ChangeDetectionStrategy.OnPush
@@ -38,7 +39,7 @@ export class CheckoutFormComponent {
   customerEmail = '';
   /** How an online payer identifies themselves to Paystack. */
   payerContact: 'Email' | 'Phone' = 'Email';
-  /** Times the form was submitted without an order type; keys the alert so its shake replays. */
+  /** Times the form was submitted without an order type; each new attempt replays the alert's shake. */
   missingTypeAttempts = 0;
 
   private readonly orderTypeStep = viewChild<ElementRef<HTMLElement>>('orderTypeStep');

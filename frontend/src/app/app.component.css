@@ -129,7 +129,7 @@
   background: var(--accent) !important;
 }
 
-/* Cart count: re-created on every change (see the template), so the pop replays. */
+/* Cart count: the pop replays on every change (appReplayAnimation in the template). */
 .app-navbar .badge.bg-primary {
   background: var(--gradient-hot) !important;
   color: #fff;

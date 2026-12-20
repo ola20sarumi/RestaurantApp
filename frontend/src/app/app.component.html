@@ -17,10 +17,8 @@
            [attr.aria-label]="cart.count() > 0 ? 'Cart, ' + cart.count() + ' items' : 'Cart'">
           <i class="bi bi-bag me-sm-1"></i><span class="d-none d-sm-inline">Cart</span>
           @if (cart.count() > 0) {
-            <!-- Keyed on the count so the badge is re-created, replaying its "pop", on every change. -->
-            @for (count of [cart.count()]; track count) {
-              <span class="badge rounded-pill bg-primary ms-sm-1">{{ count }}</span>
-            }
+            <!-- The "pop" replays on every change of the count. -->
+            <span class="badge rounded-pill bg-primary ms-sm-1" [appReplayAnimation]="cart.count()">{{ cart.count() }}</span>
           }
         </a>
       </li>
