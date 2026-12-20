@@ -1,5 +1,6 @@
 using System.Net.Http.Headers;
 using System.Net.Http.Json;
+using backend.AI;
 using backend.Data;
 using backend.Dtos;
 using backend.Payments;
@@ -8,11 +9,13 @@ using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Logging;
 
 namespace backend.Tests.Infrastructure;
 
 // Runs the real API in memory (routing, validation, auth, controllers, EF Core) against a separate SQL Server
-// database, which is deleted and recreated from the migrations once per test run. Paystack is replaced by FakePaystack.
+// database, which is deleted and recreated from the migrations once per test run. Paystack is replaced by FakePaystack
+// and the AI model by FakeAiModel; every log line is collected in Logs.
 // The Development environment supplies the JWT key, CORS origins and the seeded staff accounts, as in the e2e tests.
 public class ApiFactory : WebApplicationFactory<Program>, IAsyncLifetime
 {
@@ -25,6 +28,10 @@ public class ApiFactory : WebApplicationFactory<Program>, IAsyncLifetime
             : "Server=localhost;Database=RestaurantDb_Tests;Trusted_Connection=True;TrustServerCertificate=True";
 
     public FakePaystack Paystack { get; } = new();
+
+    public FakeAiModel Ai { get; } = new();
+
+    public CapturedLogs Logs { get; } = new();
 
     protected override void ConfigureWebHost(IWebHostBuilder builder)
     {
@@ -39,10 +46,21 @@ public class ApiFactory : WebApplicationFactory<Program>, IAsyncLifetime
             ["Paystack:CallbackUrl"] = "http://localhost:4200/order/{reference}",
             ["Paystack:Currency"] = "NGN",
             ["Paystack:PhoneOnlyEmailDomain"] = "example.com",
+            ["AI:Endpoint"] = FakeAiModel.Endpoint,
+            ["AI:Model"] = FakeAiModel.Model,
+            ["AI:ModelDigest"] = FakeAiModel.ModelDigest,
+            ["AI:ApiKey"] = FakeAiModel.ApiKey,
+            ["AI:TimeoutSeconds"] = "2",
         }));
 
+        builder.ConfigureLogging(logging => logging.AddProvider(Logs));
+
         builder.ConfigureServices(services =>
-            services.AddHttpClient<PaystackClient>().ConfigurePrimaryHttpMessageHandler(Paystack.CreateHandler));
+        {
+            services.AddHttpClient<PaystackClient>().ConfigurePrimaryHttpMessageHandler(Paystack.CreateHandler);
+            services.AddHttpClient(AiServiceCollectionExtensions.HttpClientName)
+                .ConfigurePrimaryHttpMessageHandler(Ai.CreateHandler);
+        });
     }
 
     public async ValueTask InitializeAsync()

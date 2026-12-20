@@ -112,7 +112,7 @@ The next two phases keep the same way of working: one pull request per change, C
 
 **Goal:** a supported, testable base for AI work.
 
-**Status:** in progress. Done so far: the backend tests, a security fix and the Angular upgrades (#21–#25), SQL Server 2025, the fake AI server and the AI threat model. Next: one model interface (`IChatClient`).
+**Status:** in progress. Done so far: the backend tests, a security fix and the Angular upgrades (#21–#25), SQL Server 2025, the fake AI server, the AI threat model and the `IChatClient` model interface. Next: the AI config switch and 503 fallback.
 
 - [x] Add a backend test project (xUnit): 61 tests through the real API against SQL Server, with a fake Paystack, run in CI on every backend change (#22)
 - [x] Fix two high-severity .NET package advisories (`System.Security.Cryptography.Pkcs`, `Microsoft.Bcl.Cryptography`) by updating to .NET 10.0.16 packages (#21)
@@ -122,7 +122,7 @@ The next two phases keep the same way of working: one pull request per change, C
 - [x] Add a fake AI server for Playwright, like the fake Paystack, and a threat model for AI risks based on the OWASP Top 10 for LLM applications
   - [x] Fake AI server (`tests/fake-ai.mjs`): OpenAI-compatible, as served by Ollama, with streaming, tool calls, scripted errors and delays, and a log of what it received
   - [x] Threat model: [docs/ai-threat-model.md](docs/ai-threat-model.md), based on the OWASP Top 10 for LLM Applications 2026, with ground rules, controls and tests for each risk, and a checklist for AI pull requests
-- [ ] Call models through one interface (`IChatClient` from Microsoft.Extensions.AI), so the model or provider can change without touching the features
+- [x] Call models through one interface (`IChatClient` from Microsoft.Extensions.AI), so the model or provider can change without touching the features: an OpenAI-compatible client (Ollama, hosted providers, the fake AI server) configured by the `AI` section, with a timeout, no retries, one `AiUnavailableException` for every failure, and logs without text
 - [ ] AI is optional: each AI feature has a config switch, and when it's off or the model is unreachable the endpoint returns a 503 problem-details message and the rest of the app works as before, the same way Paystack does
 - [ ] Privacy rule: customer names, phone numbers, emails and addresses are never sent to a model or written to AI logs
 

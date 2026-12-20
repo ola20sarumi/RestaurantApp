@@ -101,11 +101,15 @@ export default defineConfig({
       // Stop your own API before running the tests.
       reuseExistingServer: false,
       timeout: 180 * 1000,
-      // Point the API at the test database and the fake Paystack.
+      // Point the API at the test database, the fake Paystack and the fake AI server (see FAKE_AI_* in tests/helpers.ts).
       env: {
         ConnectionStrings__DefaultConnection: testConnectionString,
         Paystack__BaseUrl: 'http://localhost:5055/',
         Paystack__SecretKey: 'sk_test_fake_for_e2e',
+        AI__Endpoint: 'http://localhost:5056/v1',
+        AI__Model: 'fake-model',
+        AI__ModelDigest: 'sha256:fake-e2e',
+        AI__ApiKey: 'fake-ai-key',
       },
     },
     {

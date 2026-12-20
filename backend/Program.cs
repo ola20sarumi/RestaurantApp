@@ -5,6 +5,7 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Options;
 using Microsoft.IdentityModel.Tokens;
+using backend.AI;
 using backend.Auth;
 using backend.Data;
 using backend.Models;
@@ -48,6 +49,10 @@ builder.Services.AddHttpClient<PaystackClient>((services, client) =>
     client.Timeout = TimeSpan.FromSeconds(30);
 });
 
+// AI: the one IChatClient every AI feature uses (OpenAI-compatible API, e.g. Ollama). Without AI:Endpoint and AI:Model
+// it is switched off. See AI/AiServiceCollectionExtensions.cs and docs/ai-threat-model.md.
+builder.Services.AddAi(builder.Configuration);
+
 // 2. Add Controllers & OpenAPI
 builder.Services.AddControllers()
     .AddJsonOptions(options =>
@@ -74,6 +79,8 @@ builder.Services.AddCors(options =>
 });
 
 var app = builder.Build();
+
+app.LogAiConfiguration();
 
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
